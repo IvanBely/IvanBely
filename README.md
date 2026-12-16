@@ -1,20 +1,32 @@
-# Иван Беляков · Java Backend Developer
+# Иван Беляков
 
-Работаю с платежами и аналитикой продаж. В коммерческой Java-разработке с 2023 года. Дорабатывал платформу СБП для банков, проектировал модули для FMCG-ритейла, оптимизировал SQL и разбирал проблемы памяти JVM.
+**Разрабатываю Telegram-ботов и автоматизирую рутинные задачи.** Связываю сервисы через API, настраиваю сбор данных, синхронизацию календарей и уведомления. Могу взять весь проект от обсуждения задачи до запуска и поддержки.
 
-Беру задачи по Spring Boot, PostgreSQL и интеграциям через Kafka. Могу подключиться к существующему сервису, воспроизвести сбой и довести исправление до релиза.
+**Моя основная специализация — Java-бэкенд.** Пишу на Java с 2022 года. С 2023-го работаю в коммерческой разработке. Работал над платформой СБП для банков. В ритейле проектирую модули для управления ассортиментом и аналитики продаж.
 
-**Открыт к удалённой работе и проектным задачам.** [Написать в Telegram](https://t.me/Ivan_punchman)
+**Рассматриваю постоянную удалённую работу в команде и беру отдельные проекты.**  
+Написать в Telegram — [@Ivan_punchman](https://t.me/Ivan_punchman)
 
-## Четыре проекта с открытым кодом
+## Собственные проекты
 
-Для первого знакомства рекомендую Wallet. Один и тот же запрос приходит в два экземпляра сервиса. В PostgreSQL должна остаться одна операция.
+### [Calendar Sync](https://github.com/IvanBely/calendar-sync) · синхронизация Doctolib и Google Calendar
 
-| Проект | Что можно проверить |
-|---|---|
-| [Wallet](https://github.com/IvanBely/wallet-service) | [100 запросов через две JVM](https://github.com/IvanBely/wallet-service/blob/main/scripts/two-instances.py) дают одно пополнение. В [нагрузочном эксперименте](https://github.com/IvanBely/wallet-service/blob/main/load/README.md) сравниваю платформенные и виртуальные потоки Java 25 и показываю, когда шардирование снижает пропускную способность. |
-| [Retail Market](https://github.com/IvanBely/Retail-Market) | Касса исправляет чек, реплика отстаёт. [Проверяю итог месяца](https://github.com/IvanBely/Retail-Market/blob/main/scripts/demo.py) и сравниваю [PostgreSQL и ClickHouse на 10 млн синтетических строк](https://github.com/IvanBely/Retail-Market/blob/main/benchmarks/README.md). |
-| [Kafka Order System](https://github.com/IvanBely/Kafka-order-system) | Склад дважды сообщает об отказе, ответ о возврате теряется. [Денежный результат проверяю по операциям Wallet](https://github.com/IvanBely/Kafka-order-system/blob/main/scripts/demo.py), а [модуль на Go](https://github.com/IvanBely/Kafka-order-system/tree/main/order-audit) восстанавливает историю из Kafka. |
-| [RabbitMQ Notifications](https://github.com/IvanBely/RabbitMQ-system-broker) | Пока почта выключена, уведомление доступно в ленте. [Одновременные повторы и потерю ответа SMTP](https://github.com/IvanBely/RabbitMQ-system-broker/blob/main/scripts/demo.py) проверяю с RabbitMQ, PostgreSQL и Mailpit. |
+Сам спроектировал и разработал сервис, который помогает врачу вести два календаря без накладок. Если врач добавляет личную встречу в Google Calendar, Calendar Sync закрывает это время для записи в Doctolib Pro. В Google Calendar попадает только время приёма из Doctolib, без данных пациента.
 
-Это мои демонстрационные проекты. Для каждого есть локальный сценарий запуска и тесты. Коммерческий код закрыт.
+Исходный код сервиса на Java и Spring Boot закрыт. В публичном репозитории есть схема архитектуры и интерактивный прототип интерфейса на вымышленных данных.
+
+[Открыть демо Calendar Sync](https://ivanbely.github.io/calendar-sync/?demo) · [Посмотреть архитектуру](https://github.com/IvanBely/calendar-sync#как-устроено)
+
+### [Job Hunter](https://github.com/IvanBely/job-hunter) · поиск вакансий и проектных заказов
+
+Сделал сервис, который собирает предложения из Telegram-каналов и с сайтов поиска работы. Он объединяет повторные публикации в одну карточку и объясняет, насколько предложение подходит под выбранный профиль.
+
+[Открыть демо Job Hunter](https://ivanbely.github.io/job-hunter/)
+
+## Чем занимаюсь в команде
+
+- Проектирую API и бизнес-логику, участвую в ревью кода и сопровождаю модули после релиза.
+- Ускоряю отчёты на таблицах с сотнями миллионов строк. Разбираю планы запросов, оптимизирую SQL и Hibernate, проектирую витрины данных.
+- Настраиваю обмен между системами через REST и Kafka. Разбираю инциденты по логам, метрикам и дампам памяти JVM.
+
+**Основной стек** — Java, Spring Boot, Spring Security, PostgreSQL, ClickHouse, Kafka, Docker, Kubernetes, JUnit 5 и Testcontainers.
