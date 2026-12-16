@@ -1,38 +1,20 @@
-## Иван Беляков — Java Backend Developer
+# Иван Беляков · Java Backend Developer
 
-**Разрабатываю и запускаю собственные сервисы, ботов и системы автоматизации.** Проектирую интеграции с внешними API, выстраиваю обработку данных, настраиваю фоновые задачи и мониторинг.
+Работаю с платежами и аналитикой продаж. В коммерческой Java-разработке с 2023 года. Дорабатывал платформу СБП для банков, проектировал модули для FMCG-ритейла, оптимизировал SQL и разбирал проблемы памяти JVM.
 
-Java backend-разработчик с 2022 года: аналитика для FMCG-ритейла, финтех (платформа СБП для банков), микросервисы и интеграции. Веду модули от требований и проектирования до релиза и сопровождения в проде.
+Беру задачи по Spring Boot, PostgreSQL и интеграциям через Kafka. Могу подключиться к существующему сервису, воспроизвести сбой и довести исправление до релиза.
 
-Сильная сторона — данные и производительность: оптимизация SQL и Hibernate на таблицах в сотни миллионов строк, предагрегированные витрины, разбор OutOfMemoryError и деградаций по heap dump и GC. До разработки — 3 года в информационной безопасности банка (криптография, удостоверяющий центр).
+**Открыт к удалённой работе и проектным задачам.** [Написать в Telegram](https://t.me/Ivan_punchman)
 
-**Открыт к предложениям** · Telegram [@Ivan_punchman](https://t.me/Ivan_punchman)
+## Четыре проекта с открытым кодом
 
-### Чем занимаюсь
+Для первого знакомства рекомендую Wallet. Один и тот же запрос приходит в два экземпляра сервиса. В PostgreSQL должна остаться одна операция.
 
-- Проектирую модули и API, провожу code review, участвую в наставничестве
-- Ускоряю тяжёлые экраны и запросы: EXPLAIN ANALYZE, индексы, витрины, DTO-проекции
-- Строю интеграции: REST, Kafka, обмен через промежуточные таблицы с валидацией и аудитом
-- Сопровождаю прод: мониторинг в Grafana и Prometheus, разбор инцидентов по логам
+| Проект | Что можно проверить |
+|---|---|
+| [Wallet](https://github.com/IvanBely/wallet-service) | [100 запросов через две JVM](https://github.com/IvanBely/wallet-service/blob/main/scripts/two-instances.py) дают одно пополнение. В [нагрузочном эксперименте](https://github.com/IvanBely/wallet-service/blob/main/load/README.md) сравниваю платформенные и виртуальные потоки Java 25 и показываю, когда шардирование снижает пропускную способность. |
+| [Retail Market](https://github.com/IvanBely/Retail-Market) | Касса исправляет чек, реплика отстаёт. [Проверяю итог месяца](https://github.com/IvanBely/Retail-Market/blob/main/scripts/demo.py) и сравниваю [PostgreSQL и ClickHouse на 10 млн синтетических строк](https://github.com/IvanBely/Retail-Market/blob/main/benchmarks/README.md). |
+| [Kafka Order System](https://github.com/IvanBely/Kafka-order-system) | Склад дважды сообщает об отказе, ответ о возврате теряется. [Денежный результат проверяю по операциям Wallet](https://github.com/IvanBely/Kafka-order-system/blob/main/scripts/demo.py), а [модуль на Go](https://github.com/IvanBely/Kafka-order-system/tree/main/order-audit) восстанавливает историю из Kafka. |
+| [RabbitMQ Notifications](https://github.com/IvanBely/RabbitMQ-system-broker) | Пока почта выключена, уведомление доступно в ленте. [Одновременные повторы и потерю ответа SMTP](https://github.com/IvanBely/RabbitMQ-system-broker/blob/main/scripts/demo.py) проверяю с RabbitMQ, PostgreSQL и Mailpit. |
 
-### Стек
-
-- **Языки** — Java 11–25 · Groovy · Python · SQL
-- **Фронтенд (базово)** — HTML/CSS · JavaScript · Vue.js · Thymeleaf
-- **Spring** — Boot · MVC · Data JPA · Security · Cloud Gateway · Cloud Config
-- **Данные** — PostgreSQL · ClickHouse · Oracle · MS SQL · Hibernate · Liquibase · Flyway · Apache Ignite
-- **Интеграции** — Apache Kafka · REST / OpenAPI
-- **Инфраструктура** — Docker · Kubernetes · Jenkins · GitLab CI
-- **Мониторинг и логирование** — Grafana · Prometheus · Loki
-- **Тесты** — JUnit 5 · Mockito · Testcontainers
-
-### Самостоятельные проекты
-
-- Двусторонняя синхронизация занятости между Doctolib Pro и Google Calendar. В публичной витрине есть описание архитектуры и интерактивное демо. [Calendar Sync](https://github.com/IvanBely/calendar-sync)
-- Локальный сервис для поиска работы собирает вакансии из нескольких источников, объединяет дубли и объясняет, почему вакансия подходит под заданный профиль. [Job Hunter](https://github.com/IvanBely/job-hunter)
-
-Рабочий код закрыт NDA.
-
----
-
-<sub>Java backend developer since 2022: fintech (instant payments for banks), retail analytics, microservices and integrations. Focus on data and performance. Java 11–25, Spring, PostgreSQL, ClickHouse, Kafka. I also build and run my own services, bots, and automation tools. Open to offers.</sub>
+Это мои демонстрационные проекты. Для каждого есть локальный сценарий запуска и тесты. Коммерческий код закрыт.
